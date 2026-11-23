@@ -2,6 +2,22 @@
 
 ---
 
+## [1.11.0] - 2026-11-23
+
+### Added
+- Quick Chats sidebar section reusing the normal session lifecycle without project actions: the first accepted send materializes the session atomically and unsent drafts never enter the canonical workspace, with Quick Chat pairs exempt from legacy model fallback
+- Scope quick chat tool execution to its attached roots: the quick-chat tool context is authoritative and caller overrides cannot widen it, a missing root fails closed instead of falling back to the home directory, exec routes that cannot enforce file scope refuse before spawning, and Quick Chat never auto-spawns background runners
+
+---
+
+## [1.10.4] - 2026-11-20
+
+### Fixed
+- Skip malformed persisted image parts on session restore instead of throwing: truncated or undecodable data URLs are dropped (file attachments degrade to a text note) instead of escaping a passive effect and unmounting the root to a black screen
+- Keep the model selector usable without an active provider: render it whenever providers are configured, fall back to the first configured provider with a "Choose a model" label, and gate EffortSelector, TemperatureBadge and SidekickSlot on a valid selection
+
+---
+
 ## [1.10.3] - 2026-11-16
 
 ### Added
