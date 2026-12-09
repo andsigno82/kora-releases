@@ -2,6 +2,31 @@
 
 ---
 
+## [1.11.3] - 2026-12-09
+
+### Added
+- Cmd+K command palette in Settings: every setting, recent items and menu commands; palette entries act directly (Token Engine modes, 11 on/off switches, Repeat Onboarding, Replay Guided Tour, Refresh Skills); platform themes apply directly; opens alone when Settings is closed and inline when Settings is open
+- Simplified /permissions panel: five categories (Automatic/Allow/Ask/Block), plain-language exceptions with a three-step Add exception dialog, Advanced view like Claude Code; read-only Kora default rules section; wider fixed-height modal with internal scroll
+- Windows parity for CLI providers: permission paths in POSIX form, PowerShell UTF-8 prelude, no implicit Kora model, EOL/BOM preservation in edits, tool approval states
+- Native Kora confirmations: awaiting approval chip visible and immediate, destructive label only for delete/overwrite, Stop/deny not counted as tool errors, Always allow writes Bash+PowerShell pairs, Delete Provider asks for confirmation
+- Stop kills the running command and its children (process tree on Unix/Windows); a background child holding the pipes no longer blocks a command (2 s output delay, like the CLI)
+
+### Changed
+- Sidekick speaker shows the model only, with the Orbit icon naming it; sidekick permission card aligned
+- Devin replay is scoped to the session/load window instead of the timestamp meta, fixing empty turns on Devin CLI 3000.16.16 and later
+- Edit file keeps per-line endings and BOM; new lines take the dominant EOL
+- Cmd+K palette: Session Headers reachable; provider group chevron collapses during search; model groups start expanded during search
+
+### Fixed
+- Delete Project without wiping flushes pending writes and drops later saves, preventing orphan Recovered Session
+- Orphan session on project delete handled; deleted provider shown by name or in plain words; no stale-provider warning on the home draft
+- PowerShell command on its own line after the UTF-8 prelude (errors no longer show prelude code)
+- Denied/Stopped results are not counted as tool errors in the abnormal-stop toast
+- ACP cancels out-of-turn permission requests; Claude Code background tasks and cron disabled
+- Devin turns no longer come back empty with Devin CLI 3000.16.16 and later (live replies carry the same timestamp marker as resumed history)
+
+---
+
 ## [1.11.2] - 2026-12-05
 
 ### Changed
