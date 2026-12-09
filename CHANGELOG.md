@@ -2,28 +2,49 @@
 
 ---
 
-## [1.11.3] - 2026-12-09
+## [1.12.0] - 2026-12-09
 
 ### Added
-- Cmd+K command palette in Settings: every setting, recent items and menu commands; palette entries act directly (Token Engine modes, 11 on/off switches, Repeat Onboarding, Replay Guided Tour, Refresh Skills); platform themes apply directly; opens alone when Settings is closed and inline when Settings is open
-- Simplified /permissions panel: five categories (Automatic/Allow/Ask/Block), plain-language exceptions with a three-step Add exception dialog, Advanced view like Claude Code; read-only Kora default rules section; wider fixed-height modal with internal scroll
-- Windows parity for CLI providers: permission paths in POSIX form, PowerShell UTF-8 prelude, no implicit Kora model, EOL/BOM preservation in edits, tool approval states
-- Native Kora confirmations: awaiting approval chip visible and immediate, destructive label only for delete/overwrite, Stop/deny not counted as tool errors, Always allow writes Bash+PowerShell pairs, Delete Provider asks for confirmation
-- Stop kills the running command and its children (process tree on Unix/Windows); a background child holding the pipes no longer blocks a command (2 s output delay, like the CLI)
+- Claude Code, OpenCode 2.x and Devin as first-class ACP agents: selectable from the model picker with their own login, usable in chat and Quick Chat; Kora drives them over ACP and shows text, reasoning, tools, plans and permission requests in the usual UI
+- Inline sidekick card at the delegate call site (Orbit icon, model name, text/reasoning/tools)
+- Command palette (⌘K/Ctrl+K): search settings, run menu commands, Recent items; many entries act directly (themes, Token Engine modes, switches, buttons)
+- i18n infrastructure (i18next, English text as keys, interface language setting); Italian UI for settings, sidebar, shortcuts, palette, errors and toasts (dev builds)
+- Read-only Kora default permission rules section in the Allow tab
+- Language selector in dev builds
+- Kora delegate tools allowed by default; OpenCode execute and Devin rule mapping
+- A CLI main model (Claude Code, OpenCode, Devin) can delegate to the session's HTTP sidekick via a local delegate tool (loopback only, per-session token), allowed by default and overridable with permission rules
 
 ### Changed
-- Sidekick speaker shows the model only, with the Orbit icon naming it; sidekick permission card aligned
-- Devin replay is scoped to the session/load window instead of the timestamp meta, fixing empty turns on Devin CLI 3000.16.16 and later
-- Edit file keeps per-line endings and BOM; new lines take the dominant EOL
-- Cmd+K palette: Session Headers reachable; provider group chevron collapses during search; model groups start expanded during search
+- Settings: palette inline in the content area; palette entries act directly
+- Platform themes apply directly from the palette
+- OpenCode 2.x via ACP (login status, effort option, no native duplicates); OpenCode HTTP Zen/Go card removed (use the Models.dev catalog)
+- Claude Code runs through claude-agent-acp on the shared ACP session core
+- Devin permission requests routed through Kora rules
+- Web chat: no implicit Kora Flash, Stop vs Denied, all denials reported as Denied
+- Windows parity: permission paths, PowerShell UTF-8, no implicit model, EOL/BOM diffs, tool approval states
+- Sidekick speaker shows the model only with the Orbit icon; sidekick permission card shows the Orbit icon and model only
+- Dropped the extra sidekick spinner (glow and "working…" remain)
+- Dropped the Claude Code reference from Permissions texts
+- Simplified /permissions panel: "Permetti" wording, Stopped/Denied for every path; wider fixed-height modal
+- Kora requests no longer carry custom session headers; global rules scoped to OpenCode providers
+- Awaiting approval visible and immediate; honest Destructive label; stop/deny are not errors; orphan session on project delete
+- PowerShell command on its own line after the UTF-8 prelude
+- Delete Project without wiping flushes pending writes and drops later saves
+- A background child holding the pipes no longer blocks a command (2s output delay)
+- Stop kills the running command and its children
+- Clef in Auto no longer rejects every delegation to Devin
 
 ### Fixed
-- Delete Project without wiping flushes pending writes and drops later saves, preventing orphan Recovered Session
-- Orphan session on project delete handled; deleted provider shown by name or in plain words; no stale-provider warning on the home draft
-- PowerShell command on its own line after the UTF-8 prelude (errors no longer show prelude code)
-- Denied/Stopped results are not counted as tool errors in the abnormal-stop toast
-- ACP cancels out-of-turn permission requests; Claude Code background tasks and cron disabled
-- Devin turns no longer come back empty with Devin CLI 3000.16.16 and later (live replies carry the same timestamp marker as resumed history)
+- Empty Devin turns with Devin CLI 3000.16.16+ (timestamp marker on live replies dropped as history) for main model and sidekick
+- Haiku sidekick re-executes instead of answering from memory on a second delegation
+- Provider group chevron collapse during search
+- Windows: CLI providers detection and turn start
+- PowerShell command quoting on Windows
+- ACP: cancel out-of-turn permission requests
+
+### Removed
+- OpenCode HTTP "Zen/Go" provider card (use the Models.dev catalog)
+- Extra sidekick spinner
 
 ---
 
