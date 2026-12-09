@@ -2,6 +2,40 @@
 
 ---
 
+## [1.11.2] - 2026-12-05
+
+### Changed
+- CLI providers (OpenCode, Devin, Claude Code) can be selected and run in Quick Chat: each chat's CLI works in its own empty folder under the storage root (quick-chats/<chat id>), removed when the chat is permanently deleted; HTTP providers keep the attached-folder scoping. A CLI that is installed and logged in counts as a configured provider at first launch (no setup wizard), and with no other provider and no previous selection it is preselected with its default model in Quick Chat and New project
+- Clef decision cards are titled "Clef Flash" and use short English status lines (skill chosen, mode, fallback reason) instead of long Italian sentences
+- With a sidekick bound, the composer highlights the chip of the model currently working (lead or sidekick) during a turn
+- Vision is the only model capability shown in settings and is editable per model; Kora Flash sends images (vision on by default)
+- CLI Discovered Models list (OpenCode, Devin): each model shows its id under the name, so same-named models from different providers can be told apart; Enable all / Disable all act on the filtered models
+
+### Fixed
+- Kora requests no longer carry custom session headers: a global x-opencode-session rule made the webview's CORS preflight fail ("Load failed") on every Kora turn; such global rules are now scoped to OpenCode providers, and a request blocked before reaching the server shows a readable error
+
+---
+
+## [1.11.1] - 2026-12-04
+
+### Added
+- Optional default model in New project: a searchable model picker, never preselected, sets the project default and the first session's pair; with no provider configured it links to provider settings
+- Filter and Enable all / Disable all in the Models.dev catalog model list, reusing the shared model toggles
+- Three-way merge of the session section on save, adopting session metadata written by another client
+
+### Changed
+- Quick Chat is enabled in release builds; the first-run wizard still opens on a fresh install with no provider and is reduced to connection → project (Kora cloud restore only when Kora is connected)
+- Searchable initial model picker in onboarding; Quick Chat and unset sessions with no provider show a Connect a provider prompt instead of an empty selector
+
+### Fixed
+- Windows: CLI providers (Devin, OpenCode, Claude Code) were always detected as missing and OpenCode/Claude Code turns could not start, because the cmd.exe command line was quoted in a way cmd.exe does not understand
+- First-run wizard never opened on a fresh install (Claude Code CLI counted as a configured provider)
+- Project names derived from Windows paths (backslash separators)
+- Session persistence: persisted merge base across restarts, deletes queued behind in-flight saves, desktop removals kept when the merge base is unknown, lost desktop writes recovered
+- Fusion: sidekick summary cache key, interrupted sidekick turns kept without unmatched tool calls, Clef excerpt and gate badge anchoring, lead low-context flag restored after delegation
+
+---
+
 ## [1.11.0] - 2026-11-23
 
 ### Added
