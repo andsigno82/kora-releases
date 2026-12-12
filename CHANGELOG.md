@@ -2,6 +2,34 @@
 
 ---
 
+## [1.13.1] - 2026-12-12
+
+### Fixed
+- Claude Code adapter download failed with "HTTP 404 Not Found": the adapter is now downloaded from the public release channel, and every release publishes it before shipping
+
+---
+
+## [1.12.1] - 2026-12-11
+
+### Added
+- Claude Code first-access setup wizard: one guided dialog for what is missing (CLI install or update, adapter download, login), opened from a "Configure" line in chat and in Settings → Claude Code
+- Claude Code ACP adapter downloaded on first use and verified (sha256); no longer shipped as a bundle sidecar
+- Next-prompt suggestions (ghost text, Tab/→ accept), recap line (※) and /btw side panel, with shared settings toggles
+- Per-root peer-message inbox shared with the Kora CLI (W1): JSONL frames, delivered/queued/deferred, offline buffer
+- Quit confirmation dialog with the window close path (D21-D24); "Quit Kora"/"Exit" labels
+- Projects panel in the Explorer: lists every project with sessions and bulk actions
+- Color rail for projects (cmux-style preset colors)
+- Window minimum size (960×600)
+
+### Fixed
+- ACP: next prompt waits for a cancelling turn; early Stop cancels
+- Projects: New Project shows why the save failed; model field fits
+- Sync: a tombstone wins over a push; device id bound to its root
+- Claude Code: ACP usage_update window reported as-is, not capped at 200k
+- UI: center dialogs without translate so WebKit stops blurring them
+
+---
+
 ## [1.12.0] - 2026-12-09
 
 ### Added
