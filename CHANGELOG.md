@@ -2,6 +2,38 @@
 
 ---
 
+## [1.13.4] - 2026-12-14
+
+### Added
+- Push notices with an optional description (title max 120 chars, description max 1000): toast and bell show the first paragraph on up to 2 lines, clicking opens a modal with the full text, service-level icon and date
+- Push service levels info, success, warning and critical (critical maps to the error toast; unknown levels render as info)
+- Notification bell: "Dismiss all" in the header, per-row "Dismiss" and "Mark unread"/"Mark read" toggles, and highlighted unread rows (dot, semibold title, accent background) that stay unread until opened or marked read
+
+### Changed
+- Workspace snapshot save rejection names both writers in the error
+- Info and success toasts announce as status instead of alert
+
+### Fixed
+- Empty slash palette no longer swallows Enter: it closes and the next keystroke reopens it on a match
+- /btw side-request errors no longer promise an automatic retry or compaction
+- Apple FM shutdown re-verifies a re-owned pid is still fm before SIGTERM
+- ACP attachments (PDFs, code, archives, uploaded images) reach CLI agents as resource_link blocks with absolute paths
+- Cloud Sync asks for the passphrase when the account syncs but this device has none
+
+---
+
+## [1.13.2] - 2026-12-12
+
+### Added
+- Push channel for new releases: open clients keep a WebSocket to push.kora-ai.download (Cloudflare Durable Object); every release message triggers the normal manifest check after 0-10s of jitter; 6h poll remains as fallback
+- In-app push notices on the shared push channel: persistent toast per notice id, shown once per client until expiry
+- Notification bell in the title bar: unread badge and popover list of active push notices (newest first), removable one by one
+
+### Fixed
+- Updates: one manifest read per release with the push channel (the Worker sends the latest release on every connect, so reads are now deduplicated and skipped when already read)
+
+---
+
 ## [1.13.1] - 2026-12-12
 
 ### Fixed
