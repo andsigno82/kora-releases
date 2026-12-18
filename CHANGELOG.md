@@ -2,6 +2,30 @@
 
 ---
 
+## [1.13.6] - 2026-12-18
+
+### Added
+- Confirmation card choices "Allow for this session" and "Allow with global rule" replace the project-scoped "Always allow", matching the Kora CLI; suggested path rules anchor to the home or filesystem root
+- Kora default ask rules in every mode for irreversible remote commands (gh repo delete, terraform destroy, kubectl delete, aws s3 rm --recursive, wrangler delete, forced git push) and for commands printing credential files or .env in Ask and Plan modes
+- Sidebar: star sessions and filter by star, Filter and Order menus, sort projects and sessions alphabetically or by turn, restore alphabetical order, icon-only filter row, single header row with active filters as chips, project menu entry is Settings with a cog, new projects get their own rail color
+- "Waiting for you" purple dot for sessions whose turn ended on a question, confirmation or plan, in sidebar, Telegram and the phone
+- System notifications keep a copy in the bell (one per session), a notification sound choice in Settings with preview, and clicking the system notification opens its session
+- Notification bell stands out while a notice is unread: lit with the severity colour, solid badge, shakes once on arrival
+- Italian localization for chat, composer, questions, plan approval and todo views
+- Next-prompt suggestion for chats that finished in the background, asked once when the chat is opened; each message keeps its last 2000 characters so long tool turns still produce a suggestion, with fallback Apple FM → HTTP sidekick → session model
+
+### Changed
+- Release workflow is manual dispatch only; a pushed v* tag no longer starts a release
+
+### Fixed
+- One writer per session shared with the Kora CLI: turns and saves take <root>/sessions/<id>.lock, a chat shows "In use in the CLI" while the CLI works, messages queue and start by themselves, and an old copy of the chat never removes the CLI's messages
+- A turn no longer starts before the transcript is loaded, so messages from Telegram, the phone or another session are no longer lost
+- A peer message saved in the queue starts by itself in a session that is not open after a restart
+- Favorites menu star shows the result of the click
+- A safety timeout of 0 no longer fires the first-response notice at once
+
+---
+
 ## [1.13.4] - 2026-12-14
 
 ### Added
