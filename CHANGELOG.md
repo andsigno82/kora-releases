@@ -2,6 +2,26 @@
 
 ---
 
+## [1.14.0] - 2026-12-24
+
+### Added
+- Knowledge base panel (sidebar brain button, command palette, Settings group): browse, classify, search and edit the Markdown of the Brain (~/.agents/brain, ~/.brain) and the project documentation/docs folders, with templates for new entries, a conflict view when a file changed elsewhere, and unsaved text kept when the panel closes; file tools also reach the Brain of this computer from every project session, with the mode's confirmation on writes
+- /btw side questions read and search with read-only tools for up to 20 steps, take files, folders and images like a normal message, and the panel has its own reply field showing what was read, with "Bring to chat" and "Open in a new chat"; follow-ups know what the earlier answers read
+- CLI model catalogs refresh without sending a message: Claude Code, OpenCode and Devin lists refresh at startup, when the model selector opens and from the Claude Code settings button, and a catalog read from disk stays unconfirmed until the first successful refresh
+
+### Changed
+- Queue after a failed turn no longer sits silent: the composer says the queue stopped and offers "Send now" on the head message
+- The Git panel lists modified files from subfolders and the current branch, can abort a merge or rebase, and signs commits only when git.gpgsign is true
+
+### Fixed
+- Language servers start, answer and stop with the app (the process was never registered and its answers never read), and a reloaded page starts its document versions again instead of being ignored by the backend
+- A Goal keeps running while another session is on screen, stops when its session or project is closed, survives the chat moving to another panel or to the background, and gets its verdict with Claude Code on its own process
+- Stop now works from outside: Telegram /stop and the Stop button wait for the app's answer, Stop from the phone also cancels CLI turns and the Goal, and Stop on the pairing panel closes the phone's link
+- Compaction keeps the recent messages the summary does not cover, records every compaction path in one place, sends the whole conversation after a reopen, starts at the chosen threshold, and keeps the work of the running turn when it compacts midway
+- The final answer never runs a tool named in its text, text steps complete without a timer so the queue starts at turn end even with the window hidden, and auto-continue keeps the history of every step of the call instead of only the last one
+
+---
+
 ## [1.13.6] - 2026-12-18
 
 ### Added
