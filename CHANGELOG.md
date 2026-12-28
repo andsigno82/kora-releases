@@ -2,6 +2,24 @@
 
 ---
 
+## [1.15.0] - 2026-12-28
+
+### Added
+- Settings → Integrated browser: install, report or remove the browser engine on this computer from one section; turning the browser off closes its pages and ends its calls, and a deleted chat leaves no screenshots behind
+
+### Changed
+- Every Kora tool of the chat is named in the interface language, and every label of the permission card is translated
+- Composer: no empty band under a pasted image, and a tone instead of the border on attached images and screenshot previews; one image lightbox serves attached images and screenshot previews alike
+
+### Fixed
+- Text between two tool calls is no longer lost, and the end of the reasoning is kept when a turn closes
+- A tool of an HTTP turn belongs to the chat of its turn: mode, permission rules, confirmation card and Stop no longer follow the chat that started last, so a second chat in Build no longer removes the confirmation from the first
+- The tools ask in the mode Kora Turn chose for the turn, not in the mode of a turn that ran before it
+- A delegation in OpenCode execute code no longer carries another call of the same code past a permission rule, and rules that fail to load once do not approve OpenCode code that is not proven to be only Kora calls
+- A CLI turn that ends by itself closes the cards of its chat, a stopped CLI turn that ends late leaves the newer turn alone, and a CLI agent stopped before it starts does not start
+
+---
+
 ## [1.14.0] - 2026-12-24
 
 ### Added
