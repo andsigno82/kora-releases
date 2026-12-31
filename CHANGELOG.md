@@ -2,6 +2,18 @@
 
 ---
 
+## [1.15.1] - 2026-12-31
+
+### Fixed
+- A turn keeps its output when its tab is closed or evicted by a fourth chat: every chat is mounted once and the panel only shows its element, so the running turn writes into the chat that started it and its end is saved
+- The opened card of a stopped tool shows its text as a result, no longer under "Error" with the raw payload
+- A failed automatic update shows its reason instead of a generic message, and logs the cause
+- The suggested next message comes back when the composer is emptied again: typing, pasting, an attachment or looking at the history only hide it, while Esc, sending the message, a new turn or a change of mode, model or effort drop it for good
+- The tool row of the main model stays still while it only waits for the sidekick, with HTTP models and CLI agents alike; it shimmers as before when another tool runs too
+- The name of the sidekick no longer shimmers while it works: its icon still turns and its tool row still shimmers
+
+---
+
 ## [1.15.0] - 2026-12-28
 
 ### Added
